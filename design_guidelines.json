@@ -1,0 +1,352 @@
+{
+  "project_name": "Bella Pizza - Trattoria & Pizzeria Artesanal",
+  "app_type": "hybrid_fullstack (Pizzaria E-Commerce & Delivery WebApp)",
+  "design_philosophy": {
+    "identity": "E1: Italian Heritage Meets Contemporary Gastro-Tech",
+    "archetype": "ARCHETYPE 1: ORGANIC & EARTHY fused with HIGH-CONTRAST EDITORIAL WARMTH",
+    "vibe": "Matte terracotta, deep basil slate, warm sourdough parchment, wood-fired hearth warmth, refined typographic pacing without generic SaaS flatness.",
+    "emotional_goal": "Sensory appetite stimulation, handcrafted artisanal trust, and frictionless digital ordering speed."
+  },
+  "theme_strategy": {
+    "default_mode": "dark",
+    "mode_toggle_supported": true,
+    "theme_logic": "Dark Mode evokes the evening candlelit pizzeria with radiant wood-fire embers (#C84B31 / #E07A5F) over rich charcoal hearth (#121110). Light mode shifts to sunlit Tuscan trattoria (#FAF7F2 parchment with deep espresso ink)."
+  },
+  "typography": {
+    "headings": {
+      "family": "'Playfair Display', 'Cormorant Garamond', Georgia, serif",
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-serif font-black tracking-tight leading-[1.08]",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-serif font-bold tracking-tight text-foreground",
+      "h3": "text-xl sm:text-2xl font-serif font-semibold text-foreground",
+      "h4": "text-lg sm:text-xl font-sans font-bold uppercase tracking-wider text-accent-foreground"
+    },
+    "body": {
+      "family": "'Plus Jakarta Sans', 'Outfit', -apple-system, sans-serif",
+      "standard": "text-base font-normal leading-relaxed text-muted-foreground",
+      "compact": "text-sm font-normal leading-normal text-muted-foreground",
+      "micro": "text-xs font-mono uppercase tracking-[0.18em]"
+    },
+    "banned_fonts": ["Inter for headings", "Roboto for headings", "Comic Sans"]
+  },
+  "colors": {
+    "dark_palette": {
+      "background": "#0F0E0D",
+      "foreground": "#FAF6F0",
+      "surface_hearth": "#181614",
+      "surface_card": "#211E1B",
+      "surface_card_hover": "#2B2623",
+      "border_subtle": "#36302B",
+      "border_active": "#E07A5F",
+      "primary_terracotta": "#C84B31",
+      "primary_hover": "#B33F26",
+      "accent_golden_crust": "#E9B362",
+      "accent_basil_green": "#4D7C5B",
+      "accent_mozzarella": "#FFF8EE",
+      "status_delivery": "#38A169",
+      "status_prep": "#DD6B20",
+      "status_received": "#3182CE"
+    },
+    "light_palette": {
+      "background": "#FAF7F2",
+      "foreground": "#1A1613",
+      "surface_card": "#FFFFFF",
+      "surface_card_hover": "#F5EFE6",
+      "border_subtle": "#E7DFD5",
+      "primary_terracotta": "#B83B20",
+      "accent_golden_crust": "#C58C36",
+      "accent_basil_green": "#2F5D3D"
+    },
+    "contrast_rule": "Always explicitly define text color on hover and active states (e.g., hover:bg-primary hover:text-white). Dropdowns, popovers, and sticky headers MUST use solid or saturated glass backgrounds, NEVER pure transparent."
+  },
+  "layout_and_grids": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "navigation_header": "sticky top-0 z-50 backdrop-blur-xl bg-[#0F0E0D]/90 dark:bg-[#0F0E0D]/90 border-b border-[#36302B]/60 shadow-lg",
+    "hero_section": "Asymmetric Bento hero: Left col (60% width) with bold editorial headline, badges (Massa Fermentação Natural 48h), delivery time pill, CTA button 'Ver Cardápio & Pedir', and phone/WhatsApp quick dial; Right col (40% width) featuring wood-fired oven artisan pizza with glowing flame ambiance and live floating stat pill (4.9 ★ +12k pizzas entregues).",
+    "menu_bento_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8",
+    "customizer_modal_layout": "Split layout inside Shadcn Dialog: Left side product preview with dynamic size selector visual and ingredient pills; Right side scrollable customization form (Tamanho: Broto/Média/Grande, Bordas recheadas, Adicionais gourmet, Quantidade, Observações para o Pizzaiolo, Preço dinâmico atualizado ao vivo)."
+  },
+  "visual_enhancers": {
+    "texture": "Subtle grain overlay (CSS radial glow + fire spark warm gradient behind hero)",
+    "badges": "Bordered artisanal tags with rounded-full text-xs font-mono tracking-widest px-3 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/30",
+    "price_tag": "font-serif text-2xl font-bold text-amber-400 flex items-baseline gap-1",
+    "order_tracker_stepper": "Visual 4-step timeline: 1. Recebido (Blue) → 2. Em Preparação no Forno à Lenha (Orange) → 3. Saiu para Entrega (Amber Moto) → 4. Entregue (Green Check) with animated pulse & real-time ETA countdown."
+  },
+  "component_structure": {
+    "header": {
+      "file": "/app/frontend/src/components/Header.js",
+      "features": ["Logo Bella Pizza com ícone forno à lenha", "Links: Início, Cardápio, Promoções, Sobre Nós, Contato", "Badge do Carrinho com contagem e animação pop", "Botão Área do Cliente / Entrar", "Toggle tema Claro/Escuro", "Menu mobile drawer acessível"]
+    },
+    "hero": {
+      "file": "/app/frontend/src/components/Hero.js",
+      "features": ["Headline com tipografia serif de impacto", "Benefícios: Massa lenta 48h, Forno à Lenha 450°C, Entrega Média 35 min", "CTAs duplos: Fazer Pedido Agora & Ver Ofertas da Noite", "Floating live badge 'Forno Aquecido: 460°C'"]
+    },
+    "menu_section": {
+      "file": "/app/frontend/src/components/MenuSection.js",
+      "features": [
+        "Filtros de categoria com pills ativos: Todas, Tradicionais, Especiais & Premium, Doces Artesanais, Bebidas & Vinhos, Acompanhamentos",
+        "Barra de busca de sabores com filtro em tempo real",
+        "Cards de produto com imagem real, selos (Mais Pedida, Vegetariana, Chef, Picante), descrição aromática dos ingredientes, preço base, botão 'Customizar & Adicionar'",
+        "Botão de favorito / like rápido"
+      ]
+    },
+    "product_modal": {
+      "file": "/app/frontend/src/components/ProductCustomizerModal.js",
+      "features": [
+        "Seleção de Tamanho: Broto (4 fatias), Média (6 fatias), Grande (8 fatias, 2 sabores opcional), Gigante (12 fatias)",
+        "Seleção de Borda: Tradicional Crocante, Catupiry Original, Cheddar Cremoso, Vulcão Chocolate, Borda Folhada com Gergelim",
+        "Adicionais gourmet com checkbox (+ Queijo Brie, + Bacon Crocante, + Manjericão Fresco, + Alho Poró, + Tomate Seco)",
+        "Campo de texto para observações do cliente (ex: 'Massa bem tostada', 'Sem cebola')",
+        "Contador de quantidade com steppers (+) e (-)",
+        "Cálculo reativo de preço total instantâneo e botão 'Adicionar ao Pedido'"
+      ]
+    },
+    "cart_drawer": {
+      "file": "/app/frontend/src/components/CartDrawer.js",
+      "features": [
+        "Carrinho deslizante lateral persistente (localStorage)",
+        "Listagem com detalhes das customizações de cada item",
+        "Controle de quantidade e exclusão rápida",
+        "Cálculo de subtotal, taxa de entrega (com frete grátis inteligente acima de R$ 90) e cupom de desconto (ex: 'BEMVINDO10', 'BELLA15')",
+        "Botão direto 'Finalizar Pedido'"
+      ]
+    },
+    "checkout_modal": {
+      "file": "/app/frontend/src/components/CheckoutModal.js",
+      "features": [
+        "Etapa 1: Endereço de entrega (com CEP, rua, número, bairro, complemento)",
+        "Etapa 2: Forma de pagamento (PIX com QR Code copy-paste simulado, Cartão de Crédito/Débito na Entrega ou Online, Dinheiro com troco)",
+        "Etapa 3: Resumo final e confirmação gerando ID do pedido único (#BP-9482)"
+      ]
+    },
+    "order_tracker": {
+      "file": "/app/frontend/src/components/OrderTracker.js",
+      "features": [
+        "Acompanhamento visual interativo dos 4 estágios: Recebido → Preparação → Saiu para entrega → Entregue",
+        "Simulador de avanço de status interativo para teste do usuário",
+        "Tempo estimado de entrega restante (ETA em contagem regressiva)",
+        "Dados do entregador (Nome, Modelo da Moto, Placa) e botão de contato direto no WhatsApp"
+      ]
+    },
+    "client_area": {
+      "file": "/app/frontend/src/components/ClientAreaModal.js",
+      "features": [
+        "Tabs: Entrar (Login) / Criar Conta (Nome, Email, Telefone/WhatsApp, CPF, Senha, Endereço)",
+        "Painel do Cliente Logado: Meus Pedidos Recentes com botão 'Repetir Pedido', Endereços Salvos, Perfil atualizável",
+        "Autenticação mockada com persistência em localStorage e logout seguro"
+      ]
+    },
+    "about_history": {
+      "file": "/app/frontend/src/components/AboutSection.js",
+      "features": [
+        "Narrativa de tradição familiar desde 1994, originária de Nápoles para o Brasil",
+        "Pilares da Bella Pizza: Farinha Italiana 00, Fermentação 48h, Molho de Tomates Pelados San Marzano, Lenha ecológica certificada",
+        "Galeria fotográfica de bastidores do pizzaiolo e do forno"
+      ]
+    },
+    "contact_and_footer": {
+      "file": "/app/frontend/src/components/ContactFooter.js",
+      "features": [
+        "Formulário de contato interativo (Nome, Telefone, Mensagem, feedback de envio)",
+        "Horários de Funcionamento (Terça a Domingo: 18h às 23h45)",
+        "Localização, mapa estilizado e botões diretos para WhatsApp, Instagram, Facebook e TikTok",
+        "Footer completo com selos de segurança, CNPJ, links úteis e copyright"
+      ]
+    }
+  },
+  "curated_image_assets": {
+    "hero_woodfired_oven": "https://images.unsplash.com/photo-1680798671233-a6823e6e9a1e?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "artisan_chef_crafting": "https://images.unsplash.com/photo-1572552635104-daf938e0aa1f?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "pizza_margherita_fresh": "https://images.unsplash.com/photo-1716237388431-c6e5f4b754c7?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "pizza_slice_pull": "https://images.unsplash.com/photo-1542834369-f10ebf06d3e0?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "woodfire_flame_oven": "https://images.unsplash.com/photo-1787005241576-bc41e0f0a99a?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "chef_presenting_calzone": "https://images.unsplash.com/photo-1536964549204-cce9eab227bd?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "delicious_single_slice": "https://images.unsplash.com/photo-1546993641-097e8366bba0?crop=entropy&cs=srgb&fm=jpg&q=85"
+  },
+  "menu_items_catalog": [
+    {
+      "id": "p-01",
+      "name": "Margherita Verace D.O.P.",
+      "category": "Tradicionais",
+      "price": 58.90,
+      "tag": "Clássica",
+      "ingredients": "Molho San Marzano, Mozzarella di Bufala, manjericão fresco colhido e fio de azeite extravirgem",
+      "image": "https://images.unsplash.com/photo-1716237388431-c6e5f4b754c7?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "popular": true
+    },
+    {
+      "id": "p-02",
+      "name": "Pepperoni Artesanal & Hot Honey",
+      "category": "Especiais",
+      "price": 68.90,
+      "tag": "Mais Pedida",
+      "ingredients": "Pepperoni curado crocante, fatias de picles de jalapeño suave, mozzarella fatiada e mel picante caseiro",
+      "image": "https://images.unsplash.com/photo-1680798671233-a6823e6e9a1e?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "popular": true
+    },
+    {
+      "id": "p-03",
+      "name": "Burrata al Pesto & Parma",
+      "category": "Especiais",
+      "price": 78.90,
+      "tag": "Chef Signature",
+      "ingredients": "Burrata cremosa central inteira, presunto de Parma maturado 24 meses, pesto de pistache e rúcula baby",
+      "image": "https://images.unsplash.com/photo-1572552635104-daf938e0aa1f?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "popular": true
+    },
+    {
+      "id": "p-04",
+      "name": "Calabresa Defumada na Lenha",
+      "category": "Tradicionais",
+      "price": 54.90,
+      "tag": "Tradicional",
+      "ingredients": "Calabresa artesanal finamente fatiada, cebola roxa marinada, azeitonas pretas chilenas e orégano fresco",
+      "image": "https://images.unsplash.com/photo-1787005241576-bc41e0f0a99a?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "popular": true
+    },
+    {
+      "id": "p-05",
+      "name": "Quatro Queijos Gratinados",
+      "category": "Tradicionais",
+      "price": 64.90,
+      "tag": "Favorita",
+      "ingredients": "Mozzarella especial, Gorgonzola D.O.C., Parmigiano Reggiano ralado na hora e requeijão cremoso",
+      "image": "https://images.unsplash.com/photo-1542834369-f10ebf06d3e0?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "popular": false
+    },
+    {
+      "id": "p-06",
+      "name": "Nutella Belga com Morangos & Ninho",
+      "category": "Doces",
+      "price": 49.90,
+      "tag": "Sobremesa",
+      "ingredients": "Base de massa leve crocante, Nutella pura generosa, morangos frescos laminados e raspas de leite Ninho",
+      "image": "https://images.unsplash.com/photo-1546993641-097e8366bba0?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "popular": true
+    },
+    {
+      "id": "p-07",
+      "name": "Banoffee da Nona",
+      "category": "Doces",
+      "price": 46.90,
+      "tag": "Doce Especial",
+      "ingredients": "Doce de leite mineiro cremoso, rodelas de banana flambadas na cachaça nobre, canela e chantilly leve",
+      "image": "https://images.unsplash.com/photo-1536964549204-cce9eab227bd?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "popular": false
+    },
+    {
+      "id": "p-08",
+      "name": "Combo Bella Famiglia (Pizza G + Pizza Doce P + Refrigerante 2L)",
+      "category": "Combos",
+      "price": 109.90,
+      "tag": "Economize R$ 28",
+      "ingredients": "1 Pizza Grande Salgada à escolha + 1 Pizza Broto Doce + 1 Coca-Cola Original 2 Litros gelada",
+      "image": "https://images.unsplash.com/photo-1680798671233-a6823e6e9a1e?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "popular": true
+    },
+    {
+      "id": "p-09",
+      "name": "Combo Casal Perfeito (Pizza M + 2 Cervejas Artesanais)",
+      "category": "Combos",
+      "price": 79.90,
+      "tag": "Destaque",
+      "ingredients": "1 Pizza Média Especial + 2 Garrafas de IPA Artesanal Bella 500ml",
+      "image": "https://images.unsplash.com/photo-1716237388431-c6e5f4b754c7?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "popular": false
+    },
+    {
+      "id": "p-10",
+      "name": "Corniccione Crocante com Alecrim & Sal Grosso",
+      "category": "Acompanhamentos",
+      "price": 28.90,
+      "tag": "Entrada",
+      "ingredients": "Massa de pizza finíssima assada com azeite de oliva, alecrim da horta, parmesão e flor de sal",
+      "image": "https://images.unsplash.com/photo-1572552635104-daf938e0aa1f?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "popular": false
+    },
+    {
+      "id": "p-11",
+      "name": "Vinho Tinto Chianti Clássico DOCG",
+      "category": "Bebidas",
+      "price": 89.00,
+      "tag": "Carta de Vinhos",
+      "ingredients": "Garrafa 750ml, harmonização perfeita com massas de fermentação longa e queijos maturados",
+      "image": "https://images.unsplash.com/photo-1542834369-f10ebf06d3e0?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "popular": false
+    },
+    {
+      "id": "p-12",
+      "name": "Sucos Naturais da Estação 500ml",
+      "category": "Bebidas",
+      "price": 14.90,
+      "tag": "Gelado",
+      "ingredients": "Laranja Pera espremida na hora, Limonada Siciliana com Hortelã ou Maracujá Fresco",
+      "image": "https://images.unsplash.com/photo-1546993641-097e8366bba0?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "popular": false
+    }
+  ],
+  "testing_and_qa_attributes": {
+    "convention": "kebab-case data-testid em todos os botões, campos e seções chave",
+    "key_test_ids": [
+      "navbar-brand-logo",
+      "nav-link-cardapio",
+      "nav-link-promocoes",
+      "nav-link-historia",
+      "nav-link-contato",
+      "theme-toggle-button",
+      "cart-open-button",
+      "cart-badge-count",
+      "user-profile-button",
+      "hero-order-cta-button",
+      "hero-promos-button",
+      "category-filter-todas",
+      "category-filter-tradicionais",
+      "category-filter-especiais",
+      "category-filter-doces",
+      "category-filter-combos",
+      "category-filter-bebidas",
+      "category-filter-acompanhamentos",
+      "menu-search-input",
+      "product-card-p-01",
+      "product-customize-btn-p-01",
+      "customizer-size-radio-grande",
+      "customizer-border-select",
+      "customizer-notes-textarea",
+      "customizer-add-to-cart-btn",
+      "cart-drawer-container",
+      "cart-item-remove-btn",
+      "cart-subtotal-display",
+      "cart-checkout-proceed-btn",
+      "checkout-address-street-input",
+      "checkout-address-number-input",
+      "checkout-payment-pix-radio",
+      "checkout-submit-order-btn",
+      "order-tracker-container",
+      "order-tracker-stage-recebido",
+      "order-tracker-stage-preparacao",
+      "order-tracker-stage-entrega",
+      "order-tracker-stage-entregue",
+      "order-tracker-advance-sim-btn",
+      "auth-login-email-input",
+      "auth-login-password-input",
+      "auth-login-submit-btn",
+      "contact-form-name-input",
+      "contact-form-submit-btn"
+    ]
+  },
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "rule_1": "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "rule_2": "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "rule_3": "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "rule_4": "Create depth through layered design elements with z-index hierarchy and tactile borders (border border-[#36302B]).",
+    "rule_5": "Use glass-morphism effects with backdrop filters (12-24px blur) with explicit non-transparent base backgrounds.",
+    "rule_6": "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms.",
+    "rule_7": "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text.",
+    "rule_8": "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style.",
+    "rule_9": "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons. Use Lucide React icons exclusively.",
+    "rule_10": "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "rule_11": "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "rule_12": "Subtle grain textures, noise overlays, custom selection states, and loading animations: separates good from extraordinary.",
+    "rule_13": "Main agent relies on these image URLs. Missing categories (especially sponsor logos / food images) = main agent will use placeholder text which is FORBIDDEN.",
+    "rule_14": "All code is in React JS (.js / .jsx), never TypeScript (.tsx) for implementation files."
+  }
+}
